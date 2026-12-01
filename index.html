@@ -156,6 +156,20 @@ a{color:inherit;text-decoration:none}
 .ck-link{display:inline-block;margin-top:7px;font-size:12px;color:var(--glace);background:var(--ai);padding:5px 11px;border-radius:99px}
 #detail .block-title{margin-top:20px}
 
+
+/* Carte hôtel */
+.hotel{background:var(--indigo);border-radius:14px;padding:13px 14px;margin:0 0 16px;box-shadow:0 0 0 1px rgba(141,184,255,.3),0 0 18px rgba(141,184,255,.12)}
+.h-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.h-ok{font-size:11px;font-weight:600;color:#0A1630;background:var(--ciel);padding:3px 9px;border-radius:99px}
+.h-n{font-size:11.5px;color:var(--brume)}
+.h-name{font-size:15px;font-weight:600}
+.h-price{font-size:12.5px;color:var(--ciel);margin:2px 0 8px}
+.hotel li{list-style:none;font-size:12.5px;line-height:1.5;color:#C8D5F2;padding-left:13px;position:relative;margin-bottom:5px}
+.hotel li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;background:var(--ciel)}
+.hotel .map{display:inline-flex;align-items:center;gap:4px;margin:4px 0 0;font-size:11.5px;color:var(--glace);background:var(--ai);padding:4px 10px;border-radius:99px}
+.res.fixed{opacity:.9}
+.res .ok{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:600;color:var(--ciel)}
+
 /* Réserver / infos */
 .res{display:flex;gap:12px;align-items:flex-start;background:var(--indigo);border-radius:14px;padding:12px 14px;margin-bottom:8px}
 .res input{appearance:none;flex:none;width:22px;height:22px;border:2px solid var(--ciel);border-radius:7px;margin-top:1px;display:grid;place-content:center;transition:background .2s,box-shadow .2s}
@@ -265,7 +279,7 @@ const DAYS = [
  ],
  notes:["Passeport, carte bancaire qui marche à l'étranger, un peu de yens si possible.","Escale de 4h15 à Pékin en pleine nuit : prévoir de quoi dormir un peu (tour de cou, bouchons d'oreilles)."]},
 
-{n:1, date:"2027-03-07", city:"tokyo", title:"Arrivée, première soirée à Shinjuku", teaser:"Arrivée à Haneda, journée légère", sleep:"Hôtel à Shinjuku", vibe:"Journée chill",
+{n:1, date:"2027-03-07", hotel:"shinjuku", city:"tokyo", title:"Arrivée, première soirée à Shinjuku", teaser:"Arrivée à Haneda, journée légère", sleep:"APA Higashi Shinjuku", vibe:"Journée chill",
  intro:"Atterrissage à 12h50 après une nuit d'escale à Pékin, donc journée volontairement légère : un panorama gratuit et un dîner simple.",
  items:[
   ["4h25","Arrivée à Pékin, escale","Tous"],
@@ -279,7 +293,7 @@ const DAYS = [
  ],
  notes:["L'observatoire Sud ferme les 1er et 3e mardis du mois : le dimanche, aucun problème.","Plan B en cas de grosse fatigue : dîner au konbini et lit à 20h. On ne perd rien."]},
 
-{n:2, date:"2027-03-08", city:"tokyo", title:"Asakusa, Kappabashi, Akihabara", teaser:"Temps fort · sushis au comptoir", hl:true, sleep:"Hôtel à Shinjuku", vibe:"Vieux Tokyo et Tokyo geek",
+{n:2, date:"2027-03-08", city:"tokyo", title:"Asakusa, Kappabashi, Akihabara", teaser:"Temps fort · sushis au comptoir", hl:true, sleep:"APA Higashi Shinjuku", vibe:"Vieux Tokyo et Tokyo geek",
  intro:"La journée « vieux Tokyo » puis « Tokyo geek », terminée par les sushis au comptoir dont rêve Lancelot.",
  items:[
   ["10h30","Asakusa : temple Sensō-ji et rue Nakamise, avec ses snacks traditionnels à goûter en marchant","Lancelot et Lilou, tous",{map:"Senso-ji Asakusa",img:["sensoji"]}],
@@ -292,7 +306,7 @@ const DAYS = [
  ],
  notes:["Kappabashi d'abord : la plupart des boutiques ferment vers 17h et le dimanche.","Asahi Zushi prend les réservations par téléphone au 050-5570-9898. Une vingtaine de places : Victor réserve le comptoir pour 4 dès que possible.","Jeux rétro : Book-Off et Sofmap sont souvent moins chers que Super Potato."]},
 
-{n:3, date:"2027-03-09", city:"tokyo", title:"Cerisiers précoces, Nakano, karaoké live", teaser:"Temps fort · karaoké live chez Bandies", hl:true, sleep:"Hôtel à Shinjuku", vibe:"Manga, montres et scène",
+{n:3, date:"2027-03-09", city:"tokyo", title:"Cerisiers précoces, Nakano, karaoké live", teaser:"Temps fort · karaoké live chez Bandies", hl:true, sleep:"APA Higashi Shinjuku", vibe:"Manga, montres et scène",
  intro:"Les cerisiers pour Lancelot le matin, puis l'après-midi à Nakano Broadway, que Lancelot ne connaît pas, avec des salles d'arcade juste à côté en bonus. Le soir, on monte sur scène avec un vrai groupe.",
  items:[
   ["10h30 – 12h","Jardin de Shinjuku Gyoen : une vingtaine de variétés de cerisiers précoces, plus un jardin japonais traditionnel","Lancelot, Lilou",{map:"Shinjuku Gyoen",img:["gyoen"]}],
@@ -303,7 +317,7 @@ const DAYS = [
   ["21h","Karaoké avec groupe live chez Bandies, à Asagaya : on choisit sa chanson et le groupe la joue pendant qu'on chante sur scène","Tous",{hl:true,map:"Bandies Asagaya"}]
  ],
  notes:["Shinjuku Gyoen : 9h–16h30 jusqu'au 14 mars, fermé le lundi, 500 ¥. Fin de période des cerisiers précoces, donc pas de garantie.","Nakano Broadway : la plupart des boutiques ouvrent de 12h à 20h.","Les arcades : Namco Nakano, la plus grande du quartier, communique avec Broadway au rez-de-chaussée. Adores Nakano, côté Sun Mall, fait les jeux à médailles. Au 4e étage, Nakano TRF a les jeux de combat rétro.","Bandies : ouvert de 18h à 5h, chant illimité pour 2 000 ¥ (11 €) l'heure, boissons dès 600 ¥.","Retour : vérifier l'heure du dernier train vers Shinjuku. Sinon, un taxi à quatre."]},
-{n:4, date:"2027-03-10", city:"tokyo", title:"Harajuku, pâtisseries et Tokyo Skytree", teaser:"Temps fort · Skytree au coucher du soleil", hl:true, sleep:"Hôtel à Shinjuku", vibe:"Journée plus calme",
+{n:4, date:"2027-03-10", city:"tokyo", title:"Harajuku, pâtisseries et Tokyo Skytree", teaser:"Temps fort · Skytree au coucher du soleil", hl:true, sleep:"APA Higashi Shinjuku", vibe:"Journée plus calme",
  intro:"Une journée plus calme, car le bus pour le Fuji part tôt le lendemain : le côté mignon pour Damien, les pâtisseries pour Lilou, le carrefour de Shibuya, puis le coucher de soleil du haut de la Tokyo Skytree.",
  items:[
   ["10h30 – 11h30","Sanctuaire Meiji Jingū, dans sa forêt en pleine ville","Lancelot et Lilou",{map:"Meiji Jingu",img:["meiji"]}],
@@ -317,34 +331,34 @@ const DAYS = [
   ["21h30","À l'hôtel : sac pour une nuit au Fuji, grosses valises confiées à l'accueil pour Kyoto. Couché raisonnable","Tous"]
  ],
  notes:["Café Mame Shiba : pas de réservation, tickets sur place, souvent une petite file dès l'ouverture à 11h.","Tokyo Skytree : Tembo Deck à 350 m et Tembo Galleria à 450 m. En semaine et réservé à l'avance, 2 100 ¥ (12 €) pour le Tembo Deck seul, ou 3 100 ¥ (17 €) pour les deux. Réserver le créneau juste avant le coucher du soleil.","Envoi des valises : 2 000 à 3 000 ¥ (11 à 17 €) par valise. Demander une livraison le 12 mars à l'hôtel de Kyoto, et prévenir cet hôtel."]},
-{n:5, date:"2027-03-11", city:"fuji", title:"Le Fuji depuis le lac Yamanaka", teaser:"Temps fort · ryokan, onsen et Fuji", hl:true, sleep:"Ryokan au lac Yamanaka", vibe:"Nuit traditionnelle",
+{n:5, date:"2027-03-11", hotel:"ryokan", city:"fuji", title:"Le Fuji depuis le lac Yamanaka", teaser:"Temps fort · ryokan, onsen et Fuji", hl:true, sleep:"Ryokan Shuzansou", vibe:"Nuit traditionnelle",
  intro:"Le seul vrai réveil matinal du bloc de Tokyo, pour avoir l'après-midi et le coucher du soleil face au Fuji, puis une soirée ryokan, onsen et yukata.",
  items:[
-  ["7h45","Check-out, petit-déjeuner au konbini, à pied jusqu'à la gare routière Busta Shinjuku","Tous",{map:"Busta Shinjuku",img:["busta"]}],
-  ["8h25","Bus direct pour le lac Yamanaka, environ 2h25 de trajet","Tous"],
-  ["~11h","Arrivée, sacs déposés au ryokan avant l'heure d'arrivée","Tous"],
+  ["7h45","Check-out, petit-déjeuner au konbini, puis gare routière Busta Shinjuku : environ 25 min à pied depuis l'hôtel, sinon un taxi","Tous",{map:"Busta Shinjuku",img:["busta"]}],
+  ["8h25","Bus direct jusqu'à l'arrêt Yamanakako Asahigaoka (Mori-no-eki), environ 2h25. Bien descendre à cet arrêt","Tous"],
+  ["~11h","Arrivée à Mori-no-eki Asahigaoka : navette gratuite du ryokan (demandée), environ 10 min. Sacs déposés au ryokan avant le check-in (14h)","Tous"],
   ["11h30","Déjeuner de hōtō, les grosses nouilles en bouillon de miso de la région","Lancelot, tous",{img:["hoto"]}],
   ["13h – 15h","Balade au bord du lac et parc Nagaike Shinsui : la vue la plus dégagée sur le Fuji, avec son reflet quand il n'y a pas de vent","Lancelot, Lilou",{map:"Nagaike Shinsui Park Yamanakako",img:["yamanaka"]}],
-  ["15h","Arrivée au ryokan, premier bain à l'onsen","Tous",{hl:true,img:["onsen"]}],
-  ["17h – 18h","Coucher de soleil au belvédère Panorama-dai, en taxi à quatre : le Fuji et le lac dans le même cadre","Tous",{hl:true,map:"Panorama-dai Yamanakako",img:["panoramadai"]}],
-  ["18h30","Dîner au ryokan, puis soirée tranquille en yukata","Tous",{img:["ryokan"]}]
+  ["15h","Check-in au ryokan (obligatoire avant 18h pour avoir le dîner), premier bain à l'onsen avec vue sur le Fuji depuis le grand bain","Tous",{hl:true,img:["onsen"]}],
+  ["17h – 18h","Coucher de soleil au belvédère Panorama-dai, en taxi à quatre (demander au ryokan de l'appeler) : le Fuji et le lac dans le même cadre","Tous",{hl:true,map:"Panorama-dai Yamanakako",img:["panoramadai"]}],
+  ["18h30","Dîner kaiseki au ryokan (réservé à l'avance, payé sur place), puis soirée tranquille en yukata","Tous",{img:["ryokan"]}]
  ],
- notes:["Bus : environ 2 600 ¥ (14 €) par personne. Réserver les places à l'avance, horaires à revérifier pour mars 2027.","La route de Panorama-dai peut geler en hiver, d'où le taxi plutôt que la marche.","Ryokan : compter 150 à 300 € par chambre avec dîner, plus la taxe d'onsen de 150 ¥ par personne.","Le Fuji se cache souvent. Si le ciel est bouché, il reste la chance du lendemain matin."]},
+ notes:["Bus : environ 2 600 ¥ (14 €) par personne. Réserver les places à l'avance, horaires à revérifier pour mars 2027.","La route de Panorama-dai peut geler en hiver, d'où le taxi plutôt que la marche.","Plan B sans navette : rester dans le bus jusqu'au terminus Yamanakako Hirano, puis bus local (ligne Hirano, en semaine) jusqu'à l'arrêt « Mamanomori », le plus proche du ryokan. Ou un taxi depuis Mori-no-eki Asahigaoka, environ 10 min. Victor peut aussi appeler le ryokan en japonais.","Tatouages à cacher dans les parties communes du ryokan.","Le Fuji se cache souvent. Si le ciel est bouché, il reste la chance du lendemain matin."]},
 
-{n:6, date:"2027-03-12", city:"kyoto", title:"Dernier regard sur le Fuji, puis Kyoto", teaser:"Shinkansen et première soirée à Gion", sleep:"Hôtel à Kyoto", vibe:"Journée de transport",
+{n:6, date:"2027-03-12", hotel:"kyoto", city:"kyoto", title:"Dernier regard sur le Fuji, puis Kyoto", teaser:"Shinkansen et première soirée à Gion", sleep:"Sotetsu Fresa Inn Kyoto", vibe:"Journée de transport",
  intro:"Une demi-journée de transport, assumée : bus jusqu'à Mishima, puis Shinkansen pour Kyoto. On arrive en fin d'après-midi, et les valises nous y attendent.",
  items:[
   ["~6h (facultatif)","Lever du soleil sur le Fuji depuis le bord du lac ou depuis l'onsen, souvent la vue la plus nette de la journée","Les lève-tôt",{img:["fog"]}],
   ["8h","Petit-déjeuner japonais au ryokan","Tous"],
-  ["10h","Check-out, bus du lac Yamanaka à la gare de Mishima, environ 1h","Tous"],
+  ["10h","Check-out (au plus tard 10h), navette du ryokan jusqu'à l'arrêt de bus (heure à confirmer la veille à l'accueil), puis bus jusqu'à la gare de Mishima, environ 1h. Plan B : taxi appelé par le ryokan","Tous"],
   ["11h30","Déjeuner à Mishima, une ville connue pour ses restaurants d'anguille (unagi)","Lancelot, tous",{img:["unagi"]}],
   ["13h","Shinkansen Hikari ou Kodama jusqu'à Kyoto, environ 2h à 2h40","Tous",{img:["shinkansen"]}],
-  ["~15h30","Arrivée à Kyoto, check-in, on récupère les valises envoyées de Tokyo","Tous"],
+  ["~15h30","Arrivée à Kyoto, check-in au Sotetsu Fresa Inn (7 min à pied de la gare, sortie Hachijō), on récupère les valises envoyées de Tokyo","Tous",{map:"Sotetsu Fresa Inn Kyoto-Hachijoguchi"}],
   ["Soirée","Dîner à Pontochō, la ruelle des restaurants au bord de la rivière Kamo, puis balade de nuit dans Gion pour ceux qui découvrent","Tous",{map:"Pontocho Kyoto",img:["pontocho", "gion"]}]
  ],
  notes:["Bus « Mishima-Kawaguchiko Liner » de Fujikyū, arrêt « Fujisan Yamanakako ». En 2026, environ un départ toutes les 30 minutes en fin de matinée, 2 000 à 2 700 ¥.","Pas de Nozomi à Mishima : prendre un Hikari ou un Kodama. S'asseoir à droite (place E) pour voir le Fuji une dernière fois.","Plans B : un bus plus tard, ou un taxi à quatre jusqu'à Mishima. Rien n'est réservé le soir à Kyoto."]},
 
-{n:7, date:"2027-03-13", city:"kyoto", title:"Kiyomizu-dera, wagashi et soirée à deux", teaser:"Temps fort · atelier wagashi", hl:true, sleep:"Hôtel à Kyoto", vibe:"Japon traditionnel",
+{n:7, date:"2027-03-13", city:"kyoto", title:"Kiyomizu-dera, wagashi et soirée à deux", teaser:"Temps fort · atelier wagashi", hl:true, sleep:"Sotetsu Fresa Inn Kyoto", vibe:"Japon traditionnel",
  intro:"Kiyomizu-dera, que Victor n'a jamais fait non plus, puis l'atelier de pâtisserie japonaise pour Lilou. Le soir, Damien et Lilou dînent à deux, en kimono.",
  items:[
   ["9h","Location de kimono près de Kiyomizu-dera, habillage compris","Damien et Lilou"],
@@ -358,7 +372,7 @@ const DAYS = [
  ],
  notes:["Kiyomizu-dera : 6h–18h, 500 ¥. Un samedi, il y aura du monde.","Atelier wagashi : cours en anglais à Gion, 6 personnes maximum, à réserver.","Kōdai-ji de nuit : dates 2027 pas encore annoncées (en 2026, à partir du 13 mars, 800 ¥). Plan B : balade le long de la Kamo et un bar."]},
 
-{n:8, date:"2027-03-14", city:"kyoto", title:"Bambous d'Arashiyama, geiko à Kitano, Inari au crépuscule", teaser:"Temps fort · danse des geiko", hl:true, sleep:"Hôtel à Kyoto", vibe:"La grosse journée de Kyoto",
+{n:8, date:"2027-03-14", city:"kyoto", title:"Bambous d'Arashiyama, geiko à Kitano, Inari au crépuscule", teaser:"Temps fort · danse des geiko", hl:true, sleep:"Sotetsu Fresa Inn Kyoto", vibe:"La grosse journée de Kyoto",
  intro:"On commence tôt par la forêt de bambous d'Arashiyama, avant la foule. En 2027, Kitano Tenmangū fête un anniversaire qui n'arrive qu'une fois tous les 25 ans, avec une danse de geiko et maiko ce dimanche-là. Ensuite, les trois montent Fushimi Inari, et Victor fait le quartier du saké.",
  items:[
   ["8h30 – 10h","Forêt de bambous d'Arashiyama, puis le pont Togetsukyō","Lancelot, Damien, Lilou. Victor vient ou les rejoint à Kitano",{map:"Arashiyama Bamboo Grove",img:["bamboo","togetsukyo"]}],
@@ -372,7 +386,7 @@ const DAYS = [
   ["19h","Dîner tous ensemble dans une brasserie-izakaya de Fushimi (Torisei)","Tous",{map:"Torisei Fushimi Kyoto",img:["sake"]}]
  ],
  notes:["La danse est prévue le 14 mars à 13h : arriver tôt pour avoir une place, et revérifier l'horaire avant le départ. La fête des lanternes dure du 11 mars au 4 avril 2027, entrée gratuite.","Fushimi Inari est accessible jour et nuit. Plus on monte, moins il y a de monde.","Gekkeikan : 9h30–16h30 (dernière entrée 16h), 300 ¥ avec une petite bouteille de saké.","Torisei : 11h30–23h30, fermé le lundi. Le dimanche, c'est bon."]},
-{n:9, date:"2027-03-15", city:"osaka", title:"Nara sur la route d'Osaka", teaser:"Les cerfs et le Grand Bouddha", sleep:"Hôtel à Osaka (Namba)", vibe:"Déménagement",
+{n:9, date:"2027-03-15", hotel:"osaka", city:"osaka", title:"Nara sur la route d'Osaka", teaser:"Les cerfs et le Grand Bouddha", sleep:"Sotetsu Fresa Inn Namba", vibe:"Déménagement",
  intro:"Nara se trouve entre Kyoto et Osaka : on s'y arrête en déménageant. Les cerfs pour Damien, le Grand Bouddha pour tout le monde, et Dotonbori le soir.",
  items:[
   ["9h30","Check-out, train Kintetsu depuis la gare de Kyoto jusqu'à Kintetsu-Nara","Tous"],
@@ -384,7 +398,7 @@ const DAYS = [
  ],
  notes:["Les consignes de la gare Kintetsu-Nara (niveau B1) se remplissent vite. Le centre d'accueil près de l'étang Sarusawa garde aussi les bagages, c'est plus sûr.","Autre option : envoyer les valises de l'hôtel de Kyoto à celui d'Osaka.","Tōdai-ji : 800 ¥ l'entrée de la salle du Grand Bouddha."]},
 
-{n:10, date:"2027-03-16", city:"osaka", title:"Universal Studios Japan", teaser:"Temps fort · Super Nintendo World", hl:true, sleep:"Hôtel à Osaka (Namba)", vibe:"Parc d'attractions",
+{n:10, date:"2027-03-16", city:"osaka", title:"Universal Studios Japan", teaser:"Temps fort · Super Nintendo World", hl:true, sleep:"Sotetsu Fresa Inn Namba", vibe:"Parc d'attractions",
  intro:"La journée parc d'attractions, un mardi pour éviter le week-end. Super Nintendo World est nouveau pour tout le monde, Victor compris.",
  items:[
   ["7h15","Train de Namba jusqu'à Universal City, environ 30 minutes","Tous"],
@@ -394,7 +408,7 @@ const DAYS = [
  ],
  notes:["Pass 1 jour dès 8 900 ¥ (environ 50 €), le prix monte avec la demande : acheter tôt, sur le site officiel.","Le billet seul ne garantit pas l'accès à Super Nintendo World. Recommandé : l'entrée garantie, pour que la journée reste fluide."]},
 
-{n:11, date:"2027-03-17", city:"osaka", title:"Den Den Town et tournoi de sumo", teaser:"Temps fort · tournoi de sumo", hl:true, sleep:"Hôtel à Osaka (Namba)", vibe:"On mange, on chine, on crie",
+{n:11, date:"2027-03-17", city:"osaka", title:"Den Den Town et tournoi de sumo", teaser:"Temps fort · tournoi de sumo", hl:true, sleep:"Sotetsu Fresa Inn Namba", vibe:"On mange, on chine, on crie",
  intro:"La journée « Osaka » : on mange, on chine, puis l'après-midi au grand tournoi de sumo de printemps, qui se tient à Namba pile pendant notre séjour. Tout se fait à pied depuis l'hôtel.",
  items:[
   ["9h30","Avant de sortir, valises confiées à l'accueil pour l'hôtel de Tokyo","Tous"],
@@ -405,7 +419,7 @@ const DAYS = [
   ["20h30","Derniers verres à Dotonbori, sous les néons","Tous",{img:["dotonbori"]}]
  ],
  notes:["Sumo : le tournoi d'Osaka 2027 a lieu du 14 au 28 mars à l'EDION Arena, à deux pas de la gare de Namba. Billets en vente le samedi 6 février 2027 sur Ticket Oosumo (site officiel en anglais), à imprimer dans un 7-Eleven au Japon.","En 2026, les places assises allaient de 3 500 à 11 000 ¥ (19 à 61 €), plus 2 000 ¥ par billet sur le site anglais. Ils partent souvent dès le premier jour. Le billet vaut pour toute la journée.","Den Den Town : plus de 150 boutiques, dont un Super Potato et Game Tanteidan. Prévoir du liquide.","Valises Osaka → Tokyo : déposer avant 10h pour une livraison le lendemain."]},
-{n:12, date:"2027-03-18", city:"tokyo", title:"Retour à Tokyo, Ginza et soirée à ATOM", teaser:"Temps fort · soirée à ATOM", hl:true, sleep:"Hôtel à Shinagawa", vibe:"La grande soirée",
+{n:12, date:"2027-03-18", hotel:"sengakuji", city:"tokyo", title:"Retour à Tokyo, Ginza et soirée à ATOM", teaser:"Temps fort · soirée à ATOM", hl:true, sleep:"APA Shinagawa Sengakuji", vibe:"La grande soirée",
  intro:"Retour à Tokyo en Shinkansen, dans un hôtel près de Shinagawa pour les deux dernières nuits. L'après-midi chic de Lancelot à Ginza, puis la grande soirée du voyage à ATOM.",
  items:[
   ["10h","Shinkansen Nozomi de Shin-Osaka à Shinagawa, environ 2h20","Tous"],
@@ -419,7 +433,7 @@ const DAYS = [
  ],
  notes:["Bar High Five : du lundi au samedi dès 17h, 1 000 ¥ d'entrée avec amuse-bouche. Arriver tôt pour le comptoir.","ATOM : 22h–4h30. Arriver avant 23h30 (900 ¥ pour les hommes, 400 ¥ pour les femmes, une boisson comprise).","Plus de 20 ans, pièce d'identité avec photo : prendre le passeport.","Regarder le programme de l'étage anime sur le site du club avant d'y aller."]},
 
-{n:13, date:"2027-03-19", city:"tokyo", title:"Tsukiji, derniers achats et soirée tuning à Daikoku", teaser:"Temps fort · voitures tunées à Daikoku", hl:true, sleep:"Hôtel à Shinagawa", vibe:"Le grand final",
+{n:13, date:"2027-03-19", city:"tokyo", title:"Tsukiji, derniers achats et soirée tuning à Daikoku", teaser:"Temps fort · voitures tunées à Daikoku", hl:true, sleep:"APA Shinagawa Sengakuji", vibe:"Le grand final",
  intro:"Un réveil tard après ATOM, un dernier festin de street food, les derniers souvenirs, un dîner d'adieu tôt, puis le grand final : le rassemblement de voitures tunées de Daikoku, le vendredi soir.",
  items:[
   ["11h – 13h30","Marché extérieur de Tsukiji : thon, omelette japonaise, fruits de mer à grignoter de stand en stand","Lancelot, Lilou, tous",{map:"Tsukiji Outer Market",img:["tsukiji"]}],
@@ -435,23 +449,38 @@ const DAYS = [
  items:[
   ["5h","Réveil","Tous"],
   ["5h30","Check-out","Tous"],
-  ["5h40","Train Keikyū de Shinagawa au terminal 3 de Haneda (environ 11 minutes), ou taxi à quatre avec les valises","Tous"],
+  ["5h40","Train direct depuis la gare Sengakuji, à 1 minute de l'hôtel, jusqu'au terminal 3 de Haneda. Ou taxi à quatre avec les valises","Tous"],
   ["6h","Arrivée au terminal 3, enregistrement","Tous",{map:"Haneda Airport Terminal 3",img:["haneda"]}],
   ["8h30","Vol CA184 : Haneda → Pékin (11h40)","Tous",{hl:true}],
   ["13h30","Vol CA933 : Pékin → Paris CDG, arrivée à 17h40","Tous"]
  ],
- notes:["Premier Keikyū depuis Shinagawa vers 5h16.","Taxi : environ 10 minutes et 4 500 à 5 500 ¥, soit 6 à 8 € par personne à quatre.","L'escale de Pékin ne dure que 1h50 : ne pas traîner à la correspondance."]}
+ notes:["Vérifier l'heure du premier train direct de Sengakuji vers Haneda (ligne Keikyū, via Shinagawa) avant le départ.","Taxi : environ 10 minutes et 4 500 à 5 500 ¥, soit 6 à 8 € par personne à quatre.","L'escale de Pékin ne dure que 1h50 : ne pas traîner à la correspondance."]}
 ];
 
+
+/* ---------- Hôtels réservés (1er déc. 2026, sur Booking) ---------- */
+const HOTELS = {
+ shinjuku:{name:"APA Hotel Higashi Shinjuku Kabukicho Tower", short:"APA Higashi Shinjuku", nights:"4 nuits · 7 → 11 mars", price:"796 € au total (2 chambres doubles)", map:"APA Hotel Higashi Shinjuku Kabukicho Tower",
+   info:["À 1 minute du métro Higashi-Shinjuku.","Le 11 mars, la gare routière Busta Shinjuku est à environ 25 min à pied : prévoir un taxi si on est chargés.","Annulation gratuite."]},
+ ryokan:{name:"Lake Yamanakako Shuzansou", short:"Ryokan Shuzansou", nights:"1 nuit · 11 → 12 mars", price:"250 € la chambre, sans repas", map:"Forest Resort Yamanakako Shuzansou",
+   info:["1 chambre japonaise de 37 m² avec 4 futons, onsen avec vue sur le Fuji depuis le grand bain.","Navette gratuite depuis l'arrêt Mori-no-eki Asahigaoka (environ 10 min) : demande envoyée sur Booking le 1er déc., à confirmer quelques jours avant.","Check-in obligatoire avant 18h, sinon pas de dîner et pas de remboursement.","Dîner kaiseki et petit-déjeuner à réserver au moins 2 jours avant (Booking ou téléphone), payés sur place. Taxe d'onsen : 150 ¥ par personne.","Annulation gratuite jusqu'au 4 mars 2027."]},
+ kyoto:{name:"Sotetsu Fresa Inn Kyoto-Hachijoguchi", short:"Sotetsu Fresa Inn Kyoto", nights:"3 nuits · 12 → 15 mars", price:"553 € au total (2 chambres)", map:"Sotetsu Fresa Inn Kyoto-Hachijoguchi",
+   info:["À 7 min à pied de la gare de Kyoto, côté sortie Hachijō (côté Shinkansen).","Les valises envoyées de Tokyo arrivent ici le 12 mars : prévenir l'hôtel.","Annulation gratuite."]},
+ osaka:{name:"Sotetsu Fresa Inn Osaka Namba", short:"Sotetsu Fresa Inn Namba", nights:"3 nuits · 15 → 18 mars", price:"421 € au total (2 chambres)", map:"Sotetsu Fresa Inn Osaka Namba",
+   info:["Dans le quartier de Namba et Shinsaibashi : Dotonbori, Den Den Town et l'arène du sumo à pied.","Annulation gratuite."]},
+ sengakuji:{name:"APA Hotel Shinagawa Sengakuji Ekimae", short:"APA Shinagawa Sengakuji", nights:"2 nuits · 18 → 20 mars", price:"430 € au total (2 chambres)", map:"APA Hotel Shinagawa Sengakuji Ekimae",
+   info:["À 1 minute de la gare Sengakuji, avec un train direct pour Haneda.","Grand bain et bain en plein air au dernier étage.","Les valises envoyées d'Osaka arrivent ici le 18 mars : prévenir l'hôtel.","Annulation gratuite."]}
+};
+
 const RESERVE = [
- ["Hôtel à Shinjuku, 2 chambres, 4 nuits (7–11 mars)","Dès maintenant","~100 € par chambre et par nuit · proche de Busta Shinjuku"],
- ["Ryokan au lac Yamanaka, 2 chambres, nuit du 11 mars","Dès maintenant","150 à 300 € par chambre avec dîner · vérifier la vue sur le Fuji"],
- ["Hôtel à Kyoto, 2 chambres, 3 nuits (12–15 mars)","Dès maintenant","~100 € par chambre et par nuit · près de la gare, prévenir que les valises arrivent de Tokyo"],
- ["Hôtel à Osaka, 2 chambres, 3 nuits (15–18 mars)","Dès maintenant","~100 € par chambre et par nuit · Namba : Dotonbori, Den Den Town, l'arène du sumo à pied"],
- ["Hôtel à Shinagawa, 2 chambres, 2 nuits (18–20 mars)","Dès maintenant","~100 € par chambre et par nuit · prévenir que les valises arrivent d'Osaka"],
+ ["APA Higashi Shinjuku Kabukicho Tower, 2 chambres, 4 nuits (7–11 mars)","Réservé le 1er déc.","796 € au total · à 1 min du métro Higashi-Shinjuku",{done:"Réservé le 1er déc."}],
+ ["Ryokan Shuzansou (lac Yamanaka), 1 chambre japonaise pour 4, nuit du 11 mars","Réservé le 1er déc.","250 € sans repas. Reste à faire : réserver dîner et petit-déjeuner au moins 2 jours avant, confirmer la navette",{done:"Réservé le 1er déc."}],
+ ["Sotetsu Fresa Inn Kyoto-Hachijoguchi, 2 chambres, 3 nuits (12–15 mars)","Réservé le 1er déc.","553 € au total · prévenir que les valises arrivent de Tokyo",{done:"Réservé le 1er déc."}],
+ ["Sotetsu Fresa Inn Osaka Namba, 2 chambres, 3 nuits (15–18 mars)","Réservé le 1er déc.","421 € au total · Namba et Shinsaibashi",{done:"Réservé le 1er déc."}],
+ ["APA Shinagawa Sengakuji Ekimae, 2 chambres, 2 nuits (18–20 mars)","Réservé le 1er déc.","430 € au total · prévenir que les valises arrivent d'Osaka",{done:"Réservé le 1er déc."}],
  ["Sumo, 4 places le 17 mars","Le samedi 6 février 2027, dès l'ouverture","3 500 à 11 000 ¥ la place (prix 2026) + 2 000 ¥ de frais · Ticket Oosumo, impression dans un 7-Eleven"],
  ["Tokyo Skytree, créneau coucher de soleil le 10 mars","Quelques semaines avant","2 100 à 3 100 ¥ par personne · site officiel"],
- ["Tour Daikoku pour 4, le 19 mars vers 19h","2 à 4 semaines avant","~90 à 250 € par personne · prise en charge à Shinagawa, plan de secours, annulation gratuite"],
+ ["Tour Daikoku pour 4, le 19 mars vers 19h","2 à 4 semaines avant","~90 à 250 € par personne · prise en charge à l'hôtel (Sengakuji), plan de secours, annulation gratuite"],
  ["Asahi Zushi Sohonten, comptoir pour 4, le 8 mars à 19h30","1 à 2 semaines avant","~10 à 30 € par personne · par téléphone : 050-5570-9898"],
  ["Bus Shinjuku → lac Yamanaka, le 11 mars à 8h25","Dès l'ouverture des ventes","2 600 ¥ (14 €) par personne"],
  ["Envoi des valises vers Kyoto","Le soir du 10 mars, à l'hôtel","11 à 17 € par valise · livraison le 12 mars"],
@@ -460,7 +489,7 @@ const RESERVE = [
  ["Kimono pour Damien et Lilou, le 13 mars au matin","2 à 4 semaines avant","rendu en soirée pour garder le kimono au dîner"],
  ["Atelier wagashi pour 4, le 13 mars à 14h","2 à 4 semaines avant","cours en anglais, petit groupe"],
  ["USJ, le 16 mars : pass 1 jour + entrée garantie Super Nintendo World","Dès l'ouverture des ventes","dès 8 900 ¥ (50 €) · site officiel, le prix monte avec la demande"],
- ["Envoi des valises vers Tokyo","Le 17 mars avant 10h, à l'hôtel","11 à 17 € par valise · livraison le 18 mars à Shinagawa"],
+ ["Envoi des valises vers Tokyo","Le 17 mars avant 10h, à l'hôtel","11 à 17 € par valise · livraison le 18 mars à l'APA Sengakuji"],
  ["Shinkansen Shin-Osaka → Shinagawa, le 18 mars vers 10h","Quelques jours avant","Nozomi, places côte à côte"]
 ];
 
@@ -609,7 +638,8 @@ function closeLB(){$("#lb").classList.remove("open")}
 const CHECKLIST = [
  {g:"Dès maintenant", items:[
   ["Vérifier son passeport","Valide pendant tout le séjour, et au moins 3 mois de validité restante pour le transit à Pékin. Aucun visa n'est nécessaire, et l'autorisation électronique japonaise JESTA n'arrivera pas avant 2028."],
-  ["Réserver les 4 hôtels et le ryokan","Voir l'onglet « À réserver ». Mars est une saison chargée."],
+  ["Réserver les 4 hôtels et le ryokan","Tout est réservé sur Booking : APA Higashi Shinjuku, ryokan Shuzansou, Sotetsu Fresa Inn Kyoto et Osaka, APA Sengakuji.",{done:"Fait le 1er déc."}],
+  ["Vérifier le type de chambre à Kyoto et Osaka","553 € à Kyoto et 421 € à Osaka : plus cher que prévu pour 2 chambres doubles. Annulation gratuite si besoin de corriger."],
   ["Assurance voyage","Prendre une assurance, ou vérifier ce que couvre déjà la carte bancaire (frais médicaux, annulation)."],
   ["Carte bancaire sans frais à l'étranger","Et prévenir sa banque du voyage."]
  ]},
@@ -627,7 +657,9 @@ const CHECKLIST = [
   ["Tokyo Skytree","Réserver le créneau d'une heure avant le coucher du soleil le 10 mars, sur le site officiel."],
   ["Places de Shinkansen","Mishima → Kyoto le 12 mars, Shin-Osaka → Shinagawa le 18 mars."],
   ["Installer les applis","Google Maps, l'appli officielle de l'USJ (indispensable pour le créneau Nintendo), Google Traduction avec le japonais hors ligne, et la Suica (dans le Wallet de l'iPhone, ou en carte physique).",{url:"https://www.jreast.co.jp/multi/wsmlp/",label:"Welcome Suica Mobile"}],
-  ["Revérifier les horaires","Bus de Mishima, danse à Kitano Tenmangū, illumination de Kōdai-ji, programme d'ATOM, prévisions de floraison des cerisiers."]
+  ["Revérifier les horaires","Bus de Mishima, danse à Kitano Tenmangū, illumination de Kōdai-ji, programme d'ATOM, prévisions de floraison des cerisiers."],
+  ["Ryokan Shuzansou : repas et navette","Par la messagerie Booking ou par téléphone : réserver dîner et petit-déjeuner pour 4 (au moins 2 jours avant) et demander le prix ; confirmer la navette aller avec l'heure du bus de Shinjuku et le retour du 12 mars ; prévenir qu'on arrive avant 18h. La demande de navette est déjà partie le 1er déc."],
+  ["Prévenir les hôtels pour les valises","Le Sotetsu Fresa Inn Kyoto : valises arrivant de Tokyo le 12 mars. L'APA Sengakuji : valises arrivant d'Osaka le 18 mars."]
  ]},
  {g:"Dans la valise", items:[
   ["Le passeport","Il sert aussi à l'entrée d'ATOM et pour la détaxe."],
@@ -644,11 +676,12 @@ const CHECKLIST = [
   ["Achat-revente de Victor","Au retour en France, déclarer en douane ce qui est destiné à la revente."]
  ]}
 ];
-const CKEY="vj27-check-v2";
+const CKEY="vj27-check-v3";
 const ckAll=()=>CHECKLIST.flatMap((g,gi)=>g.items.map((_,ii)=>gi+"-"+ii));
 function getCk(){try{return JSON.parse(localStorage.getItem(CKEY))||{}}catch(e){return {}}}
 function setCk(o){try{localStorage.setItem(CKEY,JSON.stringify(o))}catch(e){}}
-function ckCount(){const st=getCk();return ckAll().filter(k=>st[k]).length}
+const ckFixed=k=>{const [g,i]=k.split("-").map(Number);const o=CHECKLIST[g].items[i][2];return !!(o&&o.done)};
+function ckCount(){const st=getCk();return ckAll().filter(k=>st[k]||ckFixed(k)).length}
 function checklistCard(){
   const n=ckCount(), tot=ckAll().length;
   return `<div class="block-title">Checklist</div>
@@ -667,7 +700,8 @@ function openChecklist(){
   CHECKLIST.forEach((g,gi)=>{
     html+=`<div class="block-title">${esc(g.g)}</div>`;
     g.items.forEach((it,ii)=>{const k=gi+"-"+ii, o=it[2];
-      html+=`<label class="res ${st[k]?"done":""}"><input type="checkbox" data-k="${k}" ${st[k]?"checked":""}><div><div class="q">${esc(it[0])}</div><div class="n">${esc(it[1])}</div>${o?`<a class="ck-link" target="_blank" rel="noopener" href="${o.url}">Ouvrir ${esc(o.label)} ›</a>`:""}</div></label>`});
+      const fx=!!(o&&o.done), on=fx||st[k];
+      html+=`<label class="res ${on?"done":""} ${fx?"fixed":""}"><input type="checkbox" data-k="${k}" ${on?"checked":""} ${fx?"disabled":""}><div><div class="q">${esc(it[0])}</div>${fx?`<span class="ok">✓ ${esc(o.done)}</span>`:""}<div class="n">${esc(it[1])}</div>${o&&o.url?`<a class="ck-link" target="_blank" rel="noopener" href="${o.url}">Ouvrir ${esc(o.label)} ›</a>`:""}</div></label>`});
   });
   html+=`<p class="small">Les cases cochées sont enregistrées sur ce téléphone uniquement : chacun coche les siennes.</p>`;
   const top=$("#detail").classList.contains("open")?$("#detail").scrollTop:0;
@@ -675,7 +709,16 @@ function openChecklist(){
   $("#detail").classList.add("open");
   $("#detail").scrollTop=top;
   $("#backBtn").onclick=()=>{closeDay();renderDays()};
-  $("#detail").querySelectorAll("input").forEach(cb=>cb.onchange=()=>{const s=getCk();s[cb.dataset.k]=cb.checked;setCk(s);openChecklist()});
+  $("#detail").querySelectorAll("input:not([disabled])").forEach(cb=>cb.onchange=()=>{const s=getCk();s[cb.dataset.k]=cb.checked;setCk(s);openChecklist()});
+}
+
+
+function hotelCard(d){
+  const h=d.hotel&&HOTELS[d.hotel]; if(!h) return "";
+  return `<div class="hotel"><div class="h-top"><span class="h-ok">✓ Réservé</span><span class="h-n">${esc(h.nights)}</span></div>
+    <div class="h-name">${esc(h.name)}</div><div class="h-price">${esc(h.price)}</div>
+    <ul>${h.info.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.map)}">⌖ Plan de l'hôtel</a></div>`;
 }
 
 /* ---------- Vue journée ---------- */
@@ -703,7 +746,7 @@ function openDay(n,push=true){
     <div class="d-meta" style="color:${c.color}"><span class="dot" style="background:${c.color}"></span>${n===0?"Jour 0":"Jour "+n} · ${c.label}</div>
     <h2 class="d-title ttl">${DOW_L[dt.getDay()]} ${dt.getDate()} ${MONTHS[dt.getMonth()].replace(".","")}</h2>
     <div class="d-sub">${esc(d.title)}</div>
-    <div class="d-chips"><span class="d-chip">⌂ ${esc(d.sleep)}</span><span class="d-chip">${esc(d.vibe)}</span></div>
+    <div class="d-chips"><span class="d-chip">⌂ ${esc(d.sleep)}</span><span class="d-chip">${esc(d.vibe)}</span></div>${hotelCard(d)}
     <p class="d-intro">${esc(d.intro)}</p>
     <div class="tl">${items}</div>
     ${d.notes&&d.notes.length?`<div class="notes"><h3>À savoir</h3><ul>${d.notes.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
@@ -733,15 +776,17 @@ function closeDay(){$("#detail").classList.remove("open");current=null;setHash(l
 })();
 
 /* ---------- À réserver ---------- */
-const RKEY="vj27-reserve-v2";
+const RKEY="vj27-reserve-v3";
 function getRes(){try{return JSON.parse(localStorage.getItem(RKEY))||{}}catch(e){return {}}}
 function setRes(o){try{localStorage.setItem(RKEY,JSON.stringify(o))}catch(e){}}
 function renderRes(){
-  const st=getRes(); const done=RESERVE.filter((_,i)=>st[i]).length;
-  $("#resLead").textContent=`${done} sur ${RESERVE.length} réservations faites. Les hôtels et le ryokan d'abord : mars est une saison chargée.`;
+  const st=getRes(); const isDone=(r,i)=>!!(r[3]&&r[3].done)||!!st[i];
+  const done=RESERVE.filter(isDone).length;
+  $("#resLead").textContent=`${done} sur ${RESERVE.length} réservations faites. Prochaine étape : les billets de l'USJ, le bus du Fuji, puis le sumo le 6 février.`;
   $("#resBar").style.width=(done/RESERVE.length*100)+"%";
-  $("#resList").innerHTML=RESERVE.map((r,i)=>`<label class="res ${st[i]?"done":""}"><input type="checkbox" data-i="${i}" ${st[i]?"checked":""}><div><div class="q">${esc(r[0])}</div><div class="w">${esc(r[1])}</div><div class="n">${esc(r[2])}</div></div></label>`).join("");
-  $("#resList").querySelectorAll("input").forEach(cb=>cb.onchange=()=>{const s=getRes();s[cb.dataset.i]=cb.checked;setRes(s);renderRes()});
+  $("#resList").innerHTML=RESERVE.map((r,i)=>{const fx=r[3]&&r[3].done;const on=isDone(r,i);
+    return `<label class="res ${on?"done":""} ${fx?"fixed":""}"><input type="checkbox" data-i="${i}" ${on?"checked":""} ${fx?"disabled":""}><div><div class="q">${esc(r[0])}</div>${fx?`<span class="ok">✓ ${esc(r[3].done)}</span>`:`<div class="w">${esc(r[1])}</div>`}<div class="n">${esc(r[2])}</div></div></label>`}).join("");
+  $("#resList").querySelectorAll("input:not([disabled])").forEach(cb=>cb.onchange=()=>{const s=getRes();s[cb.dataset.i]=cb.checked;setRes(s);renderRes()});
 }
 
 /* ---------- Infos ---------- */
@@ -754,24 +799,24 @@ function renderInfo(){
     <div class="fl"><b>CA933 · 20 mars</b><span>Pékin 13h30 → CDG 17h40</span></div>
   </div>
   <div class="card"><h3 class="ttl">Où on dort</h3>
-    <div class="fl"><b><span class="dot" style="background:var(--tokyo)"></span>7 → 11 mars</b><span>Tokyo, Shinjuku · 4 nuits</span></div>
-    <div class="fl"><b><span class="dot" style="background:var(--fuji)"></span>11 → 12 mars</b><span>Ryokan, lac Yamanaka · 1 nuit</span></div>
-    <div class="fl"><b><span class="dot" style="background:var(--kyoto)"></span>12 → 15 mars</b><span>Kyoto · 3 nuits</span></div>
-    <div class="fl"><b><span class="dot" style="background:var(--osaka)"></span>15 → 18 mars</b><span>Osaka, Namba · 3 nuits</span></div>
-    <div class="fl"><b><span class="dot" style="background:var(--tokyo)"></span>18 → 20 mars</b><span>Tokyo, Shinagawa · 2 nuits</span></div>
-    <p style="margin-top:8px">2 chambres : Victor avec Lancelot, Damien avec Lilou.</p>
+    <div class="fl"><b><span class="dot" style="background:var(--tokyo)"></span>7 → 11 mars</b><span>APA Higashi Shinjuku · 796 €</span></div>
+    <div class="fl"><b><span class="dot" style="background:var(--fuji)"></span>11 → 12 mars</b><span>Ryokan Shuzansou · 250 €</span></div>
+    <div class="fl"><b><span class="dot" style="background:var(--kyoto)"></span>12 → 15 mars</b><span>Sotetsu Fresa Inn Kyoto · 553 €</span></div>
+    <div class="fl"><b><span class="dot" style="background:var(--osaka)"></span>15 → 18 mars</b><span>Sotetsu Fresa Inn Namba · 421 €</span></div>
+    <div class="fl"><b><span class="dot" style="background:var(--tokyo)"></span>18 → 20 mars</b><span>APA Sengakuji · 430 €</span></div>
+    <p style="margin-top:8px">Tout est réservé sur Booking, avec annulation gratuite. Prix pour le groupe : 2 450 € au total, soit environ 612 € par personne pour les 13 nuits (repas du ryokan en plus). 2 chambres : Victor avec Lancelot, Damien avec Lilou ; une seule chambre japonaise pour 4 au ryokan.</p>
   </div>
   <div class="card"><h3 class="ttl">Budget par personne</h3>
     <p style="margin-bottom:8px">Environ <b>2&nbsp;265&nbsp;à&nbsp;3&nbsp;183&nbsp;€</b> avec le vol, soit <b>1&nbsp;561&nbsp;à&nbsp;2&nbsp;479&nbsp;€</b> sur place. Hors shopping et souvenirs, à 180 ¥ pour 1 €.</p>
     <div class="fl"><b>Vol aller-retour</b><span>704 €</span></div>
-    <div class="fl"><b>Hôtels, 12 nuits</b><span>540 – 600 €</span></div>
-    <div class="fl"><b>Ryokan, 1 nuit</b><span>75 – 150 €</span></div>
+    <div class="fl"><b>Hôtels, 12 nuits (réservés)</b><span>550 €</span></div>
+    <div class="fl"><b>Ryokan, 1 nuit (réservé)</b><span>62,50 € + repas</span></div>
     <div class="fl"><b>Repas</b><span>361 – 578 €</span></div>
     <div class="fl"><b>Trajets entre les villes</b><span>190 – 242 €</span></div>
     <div class="fl"><b>Transports en ville</b><span>54 – 94 €</span></div>
     <div class="fl"><b>Activités et entrées</b><span>285 – 676 €</span></div>
     <div class="fl"><b>Sorties et verres</b><span>56 – 139 €</span></div>
-    <p style="margin-top:8px">Ce qui fait le plus varier : le type de tour à Daikoku, l'Express Pass de l'USJ et le niveau des restaurants. En plus pour Damien et Lilou : le kimono et leur dîner à deux.</p>
+    <p style="margin-top:8px">Les hôtels sont maintenant au prix réel, les autres postes restent des estimations. Ce qui fait le plus varier : le type de tour à Daikoku, l'Express Pass de l'USJ et le niveau des restaurants. En plus pour Damien et Lilou : le kimono et leur dîner à deux.</p>
   </div>
   <div class="card"><h3 class="ttl">Les règles du voyage</h3><ul>
     <li><b>Pas de speed-run :</b> un quartier par jour, départ vers 10h, soirées longues.</li>
